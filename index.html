@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Motay Ventures — Business Made Simple</title>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;700;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #07080a;
+      --surface:   #0f1114;
+      --card:      #13161b;
+      --border:    rgba(255,255,255,0.06);
+      --accent:    #c8f135;
+      --accent2:   #00e5ff;
+      --text:      #e2e8f0;
+      --muted:     #5a6478;
+      --glow:      rgba(200,241,53,0.18);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 60px;
+      background: rgba(7,8,10,0.8);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #fff;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--accent);
+      color: #07080a;
+      font-family: 'Unbounded', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: 3px;
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: box-shadow 0.25s, transform 0.2s;
+    }
+    .nav-cta:hover {
+      box-shadow: 0 0 28px var(--glow);
+      transform: translateY(-1px);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 140px 40px 80px;
+      position: relative;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(200,241,53,0.08);
+      border: 1px solid rgba(200,241,53,0.25);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .hero h1 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 6rem);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      color: #fff;
+      margin-bottom: 28px;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+      position: relative;
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: #8a94a8;
+      max-width: 520px;
+      margin: 0 auto 44px;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #07080a;
+      font-family: 'Unbounded', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 14px 32px;
+      border-radius: 3px;
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: box-shadow 0.25s, transform 0.2s;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 0 36px var(--glow);
+      transform: translateY(-2px);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      font-family: 'Unbounded', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 400;
+      padding: 14px 32px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover {
+      border-color: rgba(255,255,255,0.2);
+      color: #fff;
+    }
+
+    /* Glow blob */
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,241,53,0.06) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -60%);
+      pointer-events: none;
+    }
+
+    /* ── STATS ── */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+    .stat-item {
+      flex: 1;
+      max-width: 220px;
+      text-align: center;
+      padding: 32px 20px;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--accent);
+      display: block;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-lbl {
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 100px 40px;
+    }
+    .section-tag {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-tag::before {
+      content: '';
+      width: 28px; height: 1px;
+      background: var(--accent);
+    }
+    .section-title {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    .section-title em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .section-desc {
+      color: #8a94a8;
+      font-size: 1rem;
+      max-width: 500px;
+      margin-bottom: 60px;
+    }
+
+    /* ── SERVICES GRID ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .service-card {
+      background: var(--card);
+      padding: 36px 30px;
+      transition: background 0.2s;
+    }
+    .service-card:hover { background: #181c23; }
+    .service-icon {
+      font-size: 1.6rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .service-card h3 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+    .service-card p {
+      font-size: 0.88rem;
+      color: #6b7789;
+      line-height: 1.65;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .step {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 30px;
+      align-items: start;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .step:last-child { border-bottom: none; }
+    .step-num {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: rgba(200,241,53,0.12);
+      line-height: 1;
+      padding-top: 4px;
+    }
+    .step h3 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .step p { font-size: 0.9rem; color: #6b7789; }
+
+    /* ── FOUNDER ── */
+    .founder-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 40px;
+      align-items: start;
+      position: relative;
+      overflow: hidden;
+    }
+    .founder-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+    .founder-avatar {
+      width: 120px; height: 120px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+    .founder-name {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .founder-title {
+      font-size: 0.78rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .founder-bio { font-size: 0.92rem; color: #7a8499; margin-bottom: 20px; }
+    .founder-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ftag {
+      font-size: 0.72rem;
+      color: #c9d1dc;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 4px 10px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── CONTACT / TYPEFORM ── */
+    .contact-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+    .contact-wrap::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+    .typeform-placeholder {
+      padding: 60px 48px;
+      text-align: center;
+    }
+    .typeform-placeholder h3 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .typeform-placeholder p {
+      color: #6b7789;
+      font-size: 0.92rem;
+      margin-bottom: 32px;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .typeform-embed {
+      /* Paste your Typeform embed code inside this div */
+      /* Replace this placeholder block once you have your Typeform link */
+      border: 2px dashed rgba(200,241,53,0.2);
+      border-radius: 8px;
+      padding: 80px 40px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-family: 'Unbounded', sans-serif;
+    }
+    .typeform-embed a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .typeform-how {
+      margin-top: 20px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .typeform-how code {
+      background: rgba(255,255,255,0.05);
+      padding: 2px 7px;
+      border-radius: 3px;
+      color: var(--accent2);
+      font-family: monospace;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+    }
+    .footer-logo {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .footer-logo span { color: var(--accent); }
+    .footer-links { display: flex; gap: 28px; list-style: none; }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-copy {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 18px 24px; }
+      .nav-links { display: none; }
+      section { padding: 70px 24px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .founder-card { grid-template-columns: 1fr; }
+      .step { grid-template-columns: 60px 1fr; }
+      footer { flex-direction: column; gap: 20px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">MO<span>.</span>CO</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Get started →</a>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-badge">Now accepting clients · Île-de-France</div>
+  <h1>YOUR BUSINESS.<br/><em>MADE</em> SIMPLER.</h1>
+  <p class="hero-sub">
+    MO.CO helps entrepreneurs and SMEs cut through complexity — from market prospecting to performance reporting. Hands-on, data-driven, results-first.
+  </p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="#contact">Start a project →</a>
+    <a class="btn-ghost" href="#how">See how it works</a>
+  </div>
+</div>
+
+<!-- ── STATS ── -->
+<div class="stats reveal">
+  <div class="stat-item">
+    <span class="stat-num">78</span>
+    <span class="stat-lbl">Yvelines · Île-de-France</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">48h</span>
+    <span class="stat-lbl">First brief delivery</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">3</span>
+    <span class="stat-lbl">Languages spoken</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">2+</span>
+    <span class="stat-lbl">Years entrepreneurial exp.</span>
+  </div>
+</div>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="section-tag reveal">What we do</div>
+  <h2 class="section-title reveal">EVERYTHING YOUR<br/><em>BUSINESS NEEDS</em><br/>TO GROW.</h2>
+  <p class="section-desc reveal">From prospecting to reporting — practical support for entrepreneurs who want results, not slides.</p>
+
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <span class="service-icon">🎯</span>
+      <h3>Market Prospecting</h3>
+      <p>Identify your ideal clients, build targeted lists, and run outreach campaigns that actually convert. No cold calls in the dark.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📊</span>
+      <h3>Performance Reporting</h3>
+      <p>Excel dashboards, KPI tracking and data visualisation tailored to your business. Know your numbers at a glance.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🔍</span>
+      <h3>Competitive Intelligence</h3>
+      <p>Deep market analysis and competitor mapping so you know where to position and how to differentiate.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🤝</span>
+      <h3>Client Relations</h3>
+      <p>Build and manage your client portfolio with structured follow-ups, CRM setup and loyalty processes.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📣</span>
+      <h3>Digital Communication</h3>
+      <p>Social media strategy, content planning and professional copywriting to build your brand online.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">⚡</span>
+      <h3>Operations & Logistics</h3>
+      <p>Process optimisation, service coordination and on-the-ground execution. From concept to delivery.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section id="how" style="border-top: 1px solid var(--border);">
+  <div class="section-tag reveal">Process</div>
+  <h2 class="section-title reveal">THREE STEPS.<br/><em>REAL RESULTS.</em></h2>
+  <p class="section-desc reveal">Simple, transparent, efficient. No fluff, no unnecessary overhead.</p>
+
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <div>
+        <h3>Tell us about your project</h3>
+        <p>Fill out the form below. We'll understand your goals, your market, and your constraints in a quick discovery call — no commitment needed.</p>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <div>
+        <h3>Receive a tailored brief</h3>
+        <p>Within 48 hours, you get a clear action plan: what we'll do, how long it takes, and what you can expect. Transparent pricing, no surprises.</p>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <div>
+        <h3>We execute — you grow</h3>
+        <p>We get to work. Regular updates, measurable deliverables, and full accountability. Your business moves forward while you focus on what matters.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about" style="border-top: 1px solid var(--border);">
+  <div class="section-tag reveal">The founder</div>
+  <h2 class="section-title reveal">BUILT BY<br/><em>AN ENTREPRENEUR</em><br/>FOR ENTREPRENEURS.</h2>
+  <p class="section-desc reveal">Not a consultant. Not an agency. A student founder who builds real things.</p>
+
+  <div class="founder-card reveal">
+    <div class="founder-avatar">MM</div>
+    <div>
+      <div class="founder-name">Mathis Motay</div>
+      <div class="founder-title">Founder · Business Developer</div>
+      <p class="founder-bio">
+        Second-year Bachelor in Management student at ICN Business School (Paris La Défense). Co-founder of AM CLEAN 78, football coach, former communication assistant at Crédit Agricole Assurances. I build businesses from scratch and help others do the same — with data, discipline and a hands-on approach.
+      </p>
+      <div class="founder-tags">
+        <span class="ftag">Business Development</span>
+        <span class="ftag">Market Analysis</span>
+        <span class="ftag">Excel & Reporting</span>
+        <span class="ftag">Entrepreneurship</span>
+        <span class="ftag">Digital Communication</span>
+        <span class="ftag">ICN Business School</span>
+        <span class="ftag">🇫🇷 French · 🇬🇧 English · 🇪🇸 Spanish</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT / TYPEFORM ── -->
+<section id="contact" style="border-top: 1px solid var(--border);">
+  <div class="section-tag reveal">Contact</div>
+  <h2 class="section-title reveal">READY TO<br/><em>GET STARTED?</em></h2>
+  <p class="section-desc reveal">Tell us about your project. We'll get back within 48 hours with a tailored brief — no fluff, just results.</p>
+
+  <div class="contact-wrap reveal">
+    <div class="typeform-placeholder">
+
+      <!-- ============================================================
+           TYPEFORM EMBED ZONE
+           ──────────────────────────────────────────────────────────
+           STEP 1 → Go to typeform.com and create a free account
+           STEP 2 → Create your form (name, email, project type, message)
+           STEP 3 → Click Share → Embed → copy the <script> + <div> snippet
+           STEP 4 → Replace the entire .typeform-embed div below with it
+           ============================================================ -->
+
+      <div class="typeform-embed">
+        📋 &nbsp;Your Typeform will appear here<br/><br/>
+        <a href="https://typeform.com" target="_blank">→ Create your free Typeform at typeform.com</a>
+        <div class="typeform-how" style="margin-top:24px; text-align:left; max-width:560px; margin-left:auto; margin-right:auto;">
+          <strong style="color:#e2e8f0; font-family:'Unbounded',sans-serif; font-size:0.65rem; letter-spacing:0.15em;">HOW TO EMBED :</strong><br/><br/>
+          1. Create your form on <code>typeform.com</code><br/>
+          2. Click <code>Share → Embed in a page</code><br/>
+          3. Copy the snippet and paste it here in place of this block<br/>
+          4. The form will render inline, perfectly styled with the dark theme
+        </div>
+      </div>
+
+      <!-- QUICK CONTACT FALLBACK -->
+      <div style="margin-top:40px; display:flex; gap:20px; justify-content:center; flex-wrap:wrap;">
+        <a class="btn-primary" href="mailto:mathismotay2@gmail.com">Email directly →</a>
+        <a class="btn-ghost" href="https://www.linkedin.com/in/mathis-motay-14b95234a" target="_blank">LinkedIn ↗</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">MO<span>.</span>CO</div>
+  <ul class="footer-links">
+    <li><a href="mailto:mathismotay2@gmail.com">mathismotay2@gmail.com</a></li>
+    <li><a href="tel:+33766707693">+33 7 66 70 76 93</a></li>
+    <li><a href="https://www.linkedin.com/in/mathis-motay-14b95234a" target="_blank">LinkedIn</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 MO.CO — Andrésy, Île-de-France</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
